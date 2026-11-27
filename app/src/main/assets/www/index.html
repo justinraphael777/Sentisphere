@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Sentisphere</title>
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="map"></div>
+
+<!-- Top bar -->
+<div id="topbar">
+  <button id="btnMenu" class="iconbtn" aria-label="Menu">
+    <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <div class="brand">
+    <div class="brand-name">Sentisphere</div>
+    <div id="stats" class="brand-sub">Your places, your memories</div>
+  </div>
+  <button id="btnView" class="iconbtn" aria-label="Globe or flat map" title="Globe / flat">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+  </button>
+</div>
+
+<button id="unsortedChip" class="chip hidden"></button>
+<div id="offlineChip" class="chip chip-muted hidden">Offline map. Connect to the internet for full detail.</div>
+
+<!-- Pick-on-map banner -->
+<div id="pickBanner" class="hidden">
+  <div id="pickText">Tap the map to set the location</div>
+  <button id="pickCancel" class="textbtn">Cancel</button>
+</div>
+<div id="crosshair" class="hidden"></div>
+
+<!-- Add button -->
+<button id="fab" aria-label="Add">
+  <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+<div id="fabMenu" class="hidden">
+  <button data-act="photos"><span class="fm-ic">🖼️</span>Add photos</button>
+  <button data-act="video"><span class="fm-ic">🎬</span>Add video link</button>
+</div>
+
+<!-- Drawer -->
+<div id="scrim" class="hidden"></div>
+<aside id="drawer">
+  <div class="drawer-head">
+    <div class="drawer-title">Sentisphere</div>
+    <div id="drawerStats" class="drawer-sub"></div>
+    <div class="drawer-tools">
+      <button id="sortBtn" class="pill">Sort: Most photos</button>
+      <button id="showAllBtn" class="pill">Show all</button>
+    </div>
+  </div>
+  <div id="placeList"></div>
+  <div class="drawer-foot">
+    <button id="aboutBtn" class="textbtn">About &amp; licenses</button>
+    <span class="ver">v1.0</span>
+  </div>
+</aside>
+
+<!-- Bottom sheet: a place (or Unsorted) -->
+<section id="sheet" class="hidden">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head">
+    <div class="sheet-titles">
+      <div id="sheetTitle" class="sheet-title"></div>
+      <div id="sheetSub" class="sheet-sub"></div>
+    </div>
+    <button id="sheetClose" class="iconbtn small" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div id="sheetHint" class="sheet-hint hidden"></div>
+  <div class="sheet-actions">
+    <button id="selBtn" class="pill">Select</button>
+    <button id="addVidHere" class="pill">+ Video link</button>
+    <button id="addPhotosHere" class="pill">+ Photos</button>
+  </div>
+  <div id="grid"></div>
+  <div id="selBar" class="hidden">
+    <span id="selCount">0 selected</span>
+    <button id="selAll" class="textbtn">All</button>
+    <button id="selAssign" class="pill accent">Assign location</button>
+    <button id="selDelete" class="pill danger">Delete</button>
+  </div>
+</section>
+
+<!-- Photo / video viewer -->
+<div id="viewer" class="hidden">
+  <div class="v-top">
+    <button id="vClose" class="iconbtn light" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div id="vCount"></div>
+    <div style="width:44px"></div>
+  </div>
+  <div id="vStage"></div>
+  <div class="v-bottom">
+    <div id="vInfo"></div>
+    <div class="v-actions">
+      <button id="vOpen" class="pill light hidden">Open in app</button>
+      <button id="vMove" class="pill light">Change location</button>
+      <button id="vDelete" class="pill light danger">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Generic modal -->
+<div id="modal" class="hidden">
+  <div class="modal-card">
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Import progress -->
+<div id="progress" class="hidden">
+  <div class="progress-card">
+    <div id="progText">Adding photos…</div>
+    <div class="bar"><div id="progBar"></div></div>
+    <div class="progress-sub">Reading locations and compressing on your phone</div>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script src="lib/maplibre-gl.js"></script>
+<script src="lib/places.js"></script>
+<script src="lib/world.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
